@@ -196,6 +196,16 @@
     }
     .authors strong { font-weight: 600; color: var(--fg); }
 
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.1rem;
+      margin: 0 0 .5rem;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
     .venue {
       display: inline-block;
       font-size: .78rem;
@@ -427,7 +437,9 @@
           I am a researcher in AI safety, multi-agent AI systems and Alignment at the University of Oxford.
           My research is funded by UK AISI's <a href="https://alignmentproject.aisi.gov.uk">Alignment Project</a>,
           as part of an effort to develop Bounded Multi-Agent Systems (see <a href="https://boundedagents.ai">bounded agents</a>):
-          general, safe AI through composition of bounded agents.
+          general, safe AI through composition of bounded agents. I believe that building aligned AGI will require a fundamentally
+          multi-agent approach, where models are composed into larger systems through incentive mechanisms, interaction structures
+          and scalable oversight, and that agent boundedness is the constraint that gives rise to safe and general intelligence.
         </p>
         <p>
           Personally, I spend most of my free time surfing, snowboarding or climbing, I enjoy playing
@@ -446,23 +458,20 @@
         <p>
           I completed my PhD in Delft under the supervision of
           <a href="https://mmazojr.3me.tudelft.nl">Manuel&nbsp;Mazo</a> in 2023, where I worked on formal methods for emergence in
-          <button type="button" class="peek" aria-describedby="swarm-peek">artificial&nbsp;swarms</button>.
-          During these years I spent the
-          summer of 2022 at the University of Oxford, working with
+          <button type="button" class="peek" aria-describedby="swarm-peek">artificial&nbsp;swarms</button>, and I spent the
+          summer of 2022 at the University of Oxford working with
           <a href="https://www.cs.ox.ac.uk/people/alessandro.abate/home.html">Alessandro&nbsp;Abate</a> on
-          robust reinforcement learning problems. My research has ranged from mean-field approximations for
-          biologically inspired agents (<a href="https://ieeexplore.ieee.org/abstract/document/9729570">paper</a>)
-          to communication-induced uncertainty in multi-agent systems
-          (<a href="https://link.springer.com/chapter/10.1007/978-3-031-15839-1_16">paper</a>) and verifiable
-          robustness in RL (<a href="https://arxiv.org/abs/2209.15320">paper</a>).
-        </p>
-        <p>
-          After that, I was a postdoctoral researcher at the University of Oxford with
+          robust reinforcement learning problems. After that, I was a postdoctoral researcher at the University of Oxford with
           <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/">Michael&nbsp;Wooldridge</a>,
           <a href="https://www.cs.ox.ac.uk/people/ani.calinescu/">Ani&nbsp;Calinescu</a> and
           <a href="http://www.doynefarmer.com/about-me">Doyne&nbsp;Farmer</a>, where I worked on risk awareness and
           information-theoretic decision making in AI agents, and a senior research scientist at
-          <a href="https://www.phaidra.ai">Phaidra</a> working on world models, RL and objective mismatch.
+          <a href="https://www.phaidra.ai">Phaidra</a> working on world models, RL and objective mismatch. 
+          My research has ranged from mean-field approximations for
+          biologically inspired agents (<a href="https://ieeexplore.ieee.org/abstract/document/9729570">paper</a>)
+          to communication-induced uncertainty in multi-agent systems
+          (<a href="https://link.springer.com/chapter/10.1007/978-3-031-15839-1_16">paper</a>) and verifiable
+          robustness in RL (<a href="https://arxiv.org/abs/2209.15320">paper</a>).
         </p>
       </section>
 
@@ -470,10 +479,42 @@
         <h2>Selected Publications</h2>
 
         <ol class="pubs">
-            <li>
+          <li>
+            <span class="venue">Preprint &middot; 2026</span>
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2612.08716">Narrowing LLM Capabilities: Principles, Trade-Offs and Safety</a>
+            </h3>
+            <p class="authors">
+              <strong>Daniel Jarne Ornia</strong>, Francisco Madaleno, Nicholas Bishop, David Hyland,
+              Francisco C. Pereira, Michael Wooldridge
+            </p>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2612.08716">arXiv</a>
+              <a href="https://fmfsa.github.io/narrowing-llms/">Project website</a>
+            </p>
+            <details>
+              <summary>Abstract</summary>
+              <p class="abstract">
+                We study the narrowing of broadly trained, generalist Large Language Models (LLMs), and how to turn
+                them into specialists while remaining coherent, useful, and safe. Our main proposal is to interpret
+                narrowing through a damage and repair pattern: perturb or restrict a model, then repair it (through
+                fine-tuning or distillation) on the tasks one wants to retain. We develop this view around three
+                parallel approaches: pruning and distillation, subspace compression and finetuning, and a novel method
+                using diffusion processes in weight space. Furthermore, we study an emerging problem when narrowing
+                models, where alignment and safety guardrails degrade alongside any other capability outside the
+                narrowing target, and models become more compliant to harmful requests. We theoretically analyse the
+                proposed narrowing approaches, and evaluate extensively how the methods result in successful (or
+                unsuccessful) narrowing on selected tasks, how easy it is to recover degraded capabilities, and how
+                narrowing affects model safety and alignment. Our results provide a fundamental set of guidelines,
+                design approaches, and empirical examples for how to effectively narrow LLM agents, what trade-offs
+                emerge from narrowing, and how to make sure narrow, specialist agents remain safe to use.
+              </p>
+            </details>
+          </li>
+          <li>
             <span class="venue">NeurIPS 2026</span>
             <h3 class="pub-title">
-              <a href="https://arxiv.org/abs/2510.08113">Bayesian Decision Making around Experts</a>
+              <a href="https://openreview.net/forum?id=mVsJcNjcSu">Bayesian Agents Learning from Expert Outcomes</a>
             </h3>
             <p class="authors">
               <strong>Daniel Jarne Ornia</strong>, Joel Dyer, Nicholas George Bishop, Anisoara Calinescu,
@@ -594,6 +635,13 @@
         <h2>News</h2>
 
         <ul class="news-list">
+          <li>
+            <time datetime="2026-12">December&nbsp;2026</time>
+            <span>The first safety paper from our UK AISI Alignment Project grant is out! We study how to narrow
+              generalist LLMs into specialists, the trade-offs this involves, and how safety guardrails degrade
+              along the way. Preprint <a href="https://arxiv.org/abs/2612.08716">here</a>, and project website
+              <a href="https://fmfsa.github.io/narrowing-llms/">here</a>.</span>
+          </li>
           <li>
             <time datetime="2026-05">May&nbsp;2026</time>
             <span>Our proposal (co-led with Nick Bishop, David Hyland, Joel Dyer and Michael Wooldridge) has been
